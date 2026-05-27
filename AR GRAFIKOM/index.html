@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>OUR TEAM AR</title>
+
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+body{
+margin:0;
+overflow:hidden;
+font-family:'Orbitron',sans-serif;
+background:black;
+}
+
+/* ======================= */
+/* OVERLAY */
+/* ======================= */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:999;
+}
+
+/* TOP BAR */
+
+.topbar{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:70px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 30px;
+box-sizing:border-box;
+
+background:linear-gradient(
+to bottom,
+rgba(0,255,255,0.15),
+transparent
+);
+
+border-bottom:1px solid rgba(0,255,255,0.3);
+
+backdrop-filter:blur(6px);
+}
+
+.logo{
+font-size:32px;
+font-weight:900;
+letter-spacing:5px;
+color:#00ffff;
+text-shadow:
+0 0 10px cyan,
+0 0 20px cyan,
+0 0 40px cyan;
+}
+
+.status{
+font-size:18px;
+color:#00ff88;
+text-shadow:
+0 0 10px #00ff88,
+0 0 20px #00ff88;
+}
+
+/* CYBER SCAN BOX */
+
+.scanbox{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:340px;
+height:340px;
+border:3px solid #00ffff;
+
+box-shadow:
+0 0 20px cyan,
+0 0 50px cyan;
+
+}
+
+.scanline{
+position:absolute;
+width:100%;
+height:4px;
+background:#00ffff;
+
+box-shadow:
+0 0 10px cyan,
+0 0 30px cyan;
+
+animation:scan 2s linear infinite;
+}
+
+@keyframes scan{
+0%{top:0;}
+100%{top:100%;}
+}
+
+/* BOTTOM TEXT */
+
+.scantext{
+position:absolute;
+bottom:30px;
+width:100%;
+text-align:center;
+font-size:22px;
+letter-spacing:7px;
+color:#00ffff;
+
+text-shadow:
+0 0 10px cyan,
+0 0 30px cyan;
+
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:0.4;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="topbar">
+
+<div class="logo">
+OUR TEAM AR
+</div>
+
+<div class="status">
+● ACTIVE
+</div>
+
+</div>
+
+<div class="scanbox">
+<div class="scanline"></div>
+</div>
+
+<div class="scantext">
+SCAN HIRO MARKER
+</div>
+
+</div>
+
+<a-scene
+embedded
+vr-mode-ui="enabled:false"
+renderer="logarithmicDepthBuffer: true; precision: high;"
+arjs="
+trackingMethod: best;
+sourceType: webcam;
+debugUIEnabled: false;
+detectionMode: mono;
+maxDetectionRate: 60;
+smooth: true;
+smoothCount: 10;
+smoothTolerance: 0.01;
+smoothThreshold: 5;
+">
+
+<a-assets>
+
+<img id="foto1" src="prycillia.jpg">
+<img id="foto2" src="foto2.jpg">
+<img id="foto3" src="foto3.jpg">
+<img id="foto4" src="foto4.jpg">
+
+</a-assets>
+
+<a-marker preset="hiro">
+
+<a-entity rotation="-90 0 0" position="0 0 0">
+
+<a-plane
+position="0 1 0"
+width="10"
+height="5.5"
+color="#040816"
+opacity="0.95">
+</a-plane>
+
+<a-text
+value="INFORMATICS ENGINEERING"
+position="-3.4 3 0.2"
+color="#00ffff"
+width="9"
+shader="msdf">
+</a-text>
+
+<a-text
+value="OUR AMAZING TEAM"
+position="-2.8 2.6 0.2"
+color="#ffffff"
+width="7"
+shader="msdf">
+</a-text>
+
+<a-plane
+position="-3.6 1 0.2"
+width="2"
+height="3.8"
+color="#06182f"
+opacity="0.97">
+</a-plane>
+
+<a-plane
+position="-3.6 2.7 0.21"
+width="2"
+height="0.05"
+color="#00ffff">
+</a-plane>
+
+<a-image
+src="prycillia.jpeg"
+position="-3.6 1.9 0.3"
+width="1.3"
+height="1.3">
+</a-image>
+
+<a-ring
+position="-3.6 1.9 0.31"
+radius-inner="0.68"
+radius-outer="0.75"
+color="#00ffff"
+
+animation="
+property: rotation;
+to:0 0 360;
+loop:true;
+dur:4000">
+</a-ring>
+
+<a-text
+value="PRYCILLIA"
+position="-4.35 0.7 0.3"
+color="#00ffff"
+width="3"
+shader="msdf">
+</a-text>
+
+<a-text
+value="EDWARD"
+position="-4.05 0.4 0.3"
+color="#00ffff"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="G1A024016"
+position="-4.05 0.05 0.3"
+color="#ffffff"
+width="2"
+shader="msdf">
+</a-text>
+
+<a-text
+value="@prycilliaedward"
+position="-4.45 -0.3 0.3"
+color="#00ffff"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="HOBI : MENONTON FILM"
+position="-4.4 -0.65 0.3"
+color="#ffffff"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="SKILL : WEB DESIGN"
+position="-4.4 -1 0.3"
+color="#00ff88"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-plane
+position="-1.2 1 0.2"
+width="2"
+height="3.8"
+color="#25051b">
+</a-plane>
+
+<a-plane
+position="-1.2 2.7 0.21"
+width="2"
+height="0.05"
+color="#ff00aa">
+</a-plane>
+
+<a-image
+src="tamara.jpeg"
+position="-1.2 1.9 0.3"
+width="1.3"
+height="1.3">
+</a-image>
+
+<a-ring
+position="-1.2 1.9 0.31"
+radius-inner="0.68"
+radius-outer="0.75"
+color="#ff00aa"
+
+animation="
+property: rotation;
+to:0 0 -360;
+loop:true;
+dur:3000">
+</a-ring>
+
+<a-text
+value="TAMARA"
+position="-1.9 0.7 0.3"
+color="#ff66cc"
+width="3"
+shader="msdf">
+</a-text>
+
+<a-text
+value="VITA LAILA"
+position="-1.9 0.4 0.3"
+color="#ff66cc"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="G1A024022"
+position="-1.6 0.05 0.3"
+color="#ffffff"
+width="2"
+shader="msdf">
+</a-text>
+
+<a-text
+value="@tamaravta.df"
+position="-1.95 -0.3 0.3"
+color="#ff66cc"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="HOBI : BERENANG"
+position="-1.95 -0.65 0.3"
+color="#ffffff"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="SKILL : UI/UX"
+position="-1.95 -1 0.3"
+color="#00ff88"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-plane
+position="1.2 1 0.2"
+width="2"
+height="3.8"
+color="#170522">
+</a-plane>
+
+<a-plane
+position="1.2 2.7 0.21"
+width="2"
+height="0.05"
+color="#aa66ff">
+</a-plane>
+
+<a-image
+src="lia.jpeg"
+position="1.2 1.9 0.3"
+width="1.3"
+height="1.3">
+</a-image>
+
+<a-ring
+position="1.2 1.9 0.31"
+radius-inner="0.68"
+radius-outer="0.75"
+color="#aa66ff"
+
+animation="
+property: rotation;
+to:0 0 360;
+loop:true;
+dur:4000">
+</a-ring>
+
+<a-text
+value="LIA USWATUN"
+position="0.35 0.7 0.3"
+color="#bb66ff"
+width="3"
+shader="msdf">
+</a-text>
+
+<a-text
+value="GHOLIYAH"
+position="0.55 0.4 0.3"
+color="#bb66ff"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="G1A024090"
+position="0.7 0.05 0.3"
+color="#ffffff"
+width="2"
+shader="msdf">
+</a-text>
+
+<a-text
+value="@liaauswatun"
+position="0.3 -0.3 0.3"
+color="#bb66ff"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="HOBI : MENGAJI"
+position="0.3 -0.65 0.3"
+color="#ffffff"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="SKILL : DATABASE"
+position="0.3 -1 0.3"
+color="#00ff88"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-plane
+position="3.6 1 0.2"
+width="2"
+height="3.8"
+color="#041d0f">
+</a-plane>
+
+<a-plane
+position="3.6 2.7 0.21"
+width="2"
+height="0.05"
+color="#33ff88">
+</a-plane>
+
+<a-image
+src="nai.jpeg"
+position="3.6 1.9 0.3"
+width="1.3"
+height="1.3">
+</a-image>
+
+<a-ring
+position="3.6 1.9 0.31"
+radius-inner="0.68"
+radius-outer="0.75"
+color="#33ff88"
+
+animation="
+property: rotation;
+to:0 0 -360;
+loop:true;
+dur:3000">
+</a-ring>
+
+<a-text
+value="NAILA MERITA"
+position="2.7 0.7 0.3"
+color="#33ff88"
+width="3"
+shader="msdf">
+</a-text>
+
+<a-text
+value="PUTRI"
+position="3.1 0.4 0.3"
+color="#33ff88"
+width="2"
+shader="msdf">
+</a-text>
+
+<a-text
+value="G1A024104"
+position="3.1 0.05 0.3"
+color="#ffffff"
+width="2"
+shader="msdf">
+</a-text>
+
+<a-text
+value="@lnawcy17"
+position="2.85 -0.3 0.3"
+color="#33ff88"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="HOBI : MENYANYI"
+position="2.55 -0.65 0.3"
+color="#ffffff"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-text
+value="SKILL : PUBLIC SPEAK"
+position="2.5 -1 0.3"
+color="#00ff88"
+width="2.5"
+shader="msdf">
+</a-text>
+
+<a-plane
+position="0 -1.8 0.2"
+width="10"
+height="0.4"
+color="#02111d">
+</a-plane>
+
+<a-text
+value="WE ARE THE FUTURE OF TECHNOLOGY"
+position="-3.5 -1.85 0.3"
+color="#00ffff"
+width="8"
+shader="msdf">
+</a-text>
+
+</a-entity> </a-marker>
+
+<a-entity camera></a-entity>
+
+</a-scene>
+
+</body>
+</html>
